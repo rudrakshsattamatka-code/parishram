@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARISHRAM - Admin Console</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream-bg: #f6f0e4;
+            --cream-surface: #fdfaf3;
+            --terracotta: #d96b27;
+            --forest: #1e6b4b;
+            --ink-dark: #1f2924;
+            --ink-muted: #5f6c65;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 12% 15%, rgba(217, 107, 39, 0.14), transparent 42%),
+                radial-gradient(circle at 88% 85%, rgba(30, 107, 75, 0.14), transparent 44%),
+                linear-gradient(145deg, #f7f1e5 0%, #efe6d5 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--ink-dark);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 440px;
+            height: 100vh;
+            max-height: 860px;
+            background: var(--cream-surface);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            border-radius: 30px;
+            border: 1px solid rgba(217, 107, 39, 0.18);
+            box-shadow: 0 24px 50px -12px rgba(45, 38, 28, 0.16);
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .app-container {
+                height: 100vh;
+                max-height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- ADMIN GATE PIN SCREEN -->
+    <div id="admin-gate" class="absolute inset-0 bg-[#f6f0e4]/98 backdrop-blur-sm flex flex-col items-center justify-center p-6 z-50">
+        <div class="bg-white p-6 rounded-3xl border border-[#e6d9c6] w-full max-w-xs text-center shadow-xl space-y-4">
+            <div class="w-20 h-20 mx-auto rounded-full bg-[#fdfaf3] p-1 border-2 border-[#e5d5be] shadow-sm overflow-hidden">
+                <img
+                    src="https://firebasestorage.googleapis.com/v0/b/rudraksh-d74c3.firebasestorage.app/o/WhatsApp%20Image%202026-12-14%20at%2011.54.22%20AM.jpeg?alt=media&token=b83f2cc5-db94-4744-86a0-1f38d97f30f1"
+                    alt="PARISHRAM Logo"
+                    class="w-full h-full rounded-full object-cover"
+                >
+            </div>
+            <div>
+                <h1 class="text-lg font-extrabold tracking-wider text-[#1f2924] uppercase">PARISHRAM Admin</h1>
+                <p class="text-[11px] text-[#5f6c65] font-medium mt-0.5">Enter 4-Digit Security PIN (Default: 9999)</p>
+            </div>
+            <input
+                type="password"
+                id="gate-pin"
+                inputmode="numeric"
+                maxlength="4"
+                placeholder="••••"
+                class="w-full bg-[#faf6ee] border border-[#dfd2be] focus:border-[#d96b27] text-[#1f2924] rounded-xl p-2.5 text-center tracking-[0.45em] font-mono font-bold text-xl outline-none transition"
+            >
+            <button
+                type="button"
+                onclick="unlockAdminPanel()"
+                class="w-full bg-gradient-to-r from-[#d96b27] to-[#1e6b4b] text-white font-extrabold py-3 rounded-xl text-xs uppercase tracking-wider shadow-md active:scale-[0.99] transition"
+            >
+                Verify Access
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="bg-gradient-to-r from-[#1e6b4b] via-[#195c40] to-[#d96b27] text-white px-4 py-3 flex items-center justify-between shadow-md shrink-0 z-40">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-white p-0.5 border-2 border-[#f6e8d5] shadow-sm overflow-hidden shrink-0">
+                <img
+                    src="https://firebasestorage.googleapis.com/v0/b/rudraksh-d74c3.firebasestorage.app/o/WhatsApp%20Image%202026-12-14%20at%2011.54.22%20AM.jpeg?alt=media&token=b83f2cc5-db94-4744-86a0-1f38d97f30f1"
+                    alt="PARISHRAM Logo"
+                    class="w-full h-full rounded-full object-cover"
+                >
+            </div>
+            <div>
+                <h2 class="font-extrabold text-sm tracking-[0.14em] uppercase leading-none">PARISHRAM ADMIN</h2>
+                <p class="text-[9px] text-amber-100/90 font-semibold tracking-wider uppercase mt-0.5">Management Console</p>
+            </div>
+        </div>
+        <button
+            type="button"
+            onclick="handleAdminLogout()"
+            class="bg-white/15 hover:bg-white/25 border border-white/25 text-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-lg transition"
+        >
+            Logout
+        </button>
+    </header>
+
+    <!-- SCROLLER AREA -->
+    <main class="flex-1 bg-[#faf6ee] overflow-y-auto custom-scroll p-4 space-y-4 pb-8">
+
+        <!-- SETTINGS TAB -->
+        <div id="tab-system" class="space-y-4">
+            <section class="bg-white rounded-2xl p-4 shadow-sm border border-[#e6d9c6] space-y-3">
+                <h3 class="font-extrabold text-xs text-[#d96b27] uppercase tracking-wider">Subscription & System Settings</h3>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">1 Day Price (₹)</label>
+                        <input type="number" id="cfg-p-day" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs text-[#1f2924] font-bold outline-none focus:border-[#d96b27]">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">1 Week Price (₹)</label>
+                        <input type="number" id="cfg-p-week" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs text-[#1f2924] font-bold outline-none focus:border-[#d96b27]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">Receiver UPI ID</label>
+                    <input type="text" id="cfg-upi" placeholder="parishram@upi" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs text-[#1f2924] font-mono outline-none focus:border-[#1e6b4b]">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">Support WhatsApp Number</label>
+                    <input type="text" id="cfg-support-phone" placeholder="919113224019" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs text-[#1f2924] font-bold outline-none focus:border-[#1e6b4b]">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">Card Watermark Text</label>
+                    <input type="text" id="cfg-watermark" placeholder="PARISHRAM" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs text-[#1f2924] font-bold outline-none focus:border-[#d96b27]">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">Notice Board Message</label>
+                    <textarea id="cfg-notice" rows="2" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs text-[#1f2924] outline-none focus:border-[#d96b27]"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">Admin PIN (4 Digits)</label>
+                    <input type="password" id="cfg-pin" maxlength="4" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs text-[#1f2924] font-mono outline-none focus:border-[#1e6b4b]">
+                </div>
+
+                <button
+                    type="button"
+                    onclick="saveSystemConfig()"
+                    class="w-full bg-[#1e6b4b] hover:bg-[#17553b] text-white font-extrabold py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-sm transition"
+                >
+                    Save Parameters
+                </button>
+            </section>
+
+            <!-- QUICK LINKS MANAGER -->
+            <section class="bg-white rounded-2xl p-4 shadow-sm border border-[#e6d9c6] space-y-3">
+                <h3 class="font-extrabold text-xs text-[#d96b27] uppercase tracking-wider">Quick Links & Video Guides</h3>
+
+                <div>
+                    <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">Link Headline</label>
+                    <input type="text" id="link-headline" placeholder="e.g., Watch Guide on YouTube" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs font-semibold outline-none focus:border-[#d96b27]">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">Destination URL</label>
+                    <input type="text" id="link-target-url" placeholder="https://..." class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs font-mono text-[#5f6c65] outline-none focus:border-[#1e6b4b]">
+                </div>
+
+                <button
+                    type="button"
+                    onclick="publishAppShortcutLink()"
+                    class="w-full bg-[#d96b27] hover:bg-[#c35c1d] text-white font-extrabold py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-sm transition"
+                >
+                    Publish Link
+                </button>
+
+                <div class="border-t border-[#efe4d4] pt-3">
+                    <p class="text-[10px] text-[#5f6c65] font-bold uppercase mb-2">Active Links</p>
+                    <div id="admin-links-list" class="space-y-2"></div>
+                </div>
+            </section>
+
+            <!-- VOICE NOTES HUB -->
+            <section class="bg-white rounded-2xl p-4 shadow-sm border border-[#e6d9c6] space-y-3">
+                <h3 class="font-extrabold text-xs text-[#d96b27] uppercase tracking-wider">Voice Announcements</h3>
+
+                <div>
+                    <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">Announcement Title (Optional)</label>
+                    <input type="text" id="voice-title" placeholder="Auto timestamp if left blank..." class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs font-semibold outline-none focus:border-[#d96b27]">
+                </div>
+
+                <div class="bg-[#faf6ee] p-3 rounded-xl border border-[#e4d6c2] flex flex-col items-center justify-center space-y-2">
+                    <p class="text-[9px] uppercase tracking-wider font-bold text-[#5f6c65]">Record Audio Note</p>
+                    <div class="flex space-x-2">
+                        <button type="button" id="btn-start-rec" onclick="initiateMicrophoneRecording()" class="bg-[#d96b27] text-white font-bold text-[10px] px-3 py-1.5 rounded-lg uppercase">Start Record</button>
+                        <button type="button" id="btn-stop-rec" onclick="stopMicrophoneRecording()" disabled class="bg-[#e4d8c5] text-[#7a827c] font-bold text-[10px] px-3 py-1.5 rounded-lg uppercase">Stop</button>
+                    </div>
+                    <div id="rec-preview-zone" class="w-full hidden pt-1">
+                        <audio id="audio-playback-preview" controls class="w-full h-8"></audio>
+                    </div>
+                </div>
+
+                <div>
+                    <input type="text" id="voice-url" placeholder="Audio file URL..." class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs font-mono text-[#5f6c65] outline-none">
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <input type="file" id="voice-file-input" accept="audio/*" onchange="uploadVoiceFileToServer()" class="text-[9px] text-[#5f6c65] file:py-1 file:px-2 file:rounded file:border-0 file:bg-[#fdf0e6] file:text-[#d96b27] font-bold cursor-pointer flex-1">
+                    <span id="voice-upload-status" class="text-[9px] font-bold text-[#5f6c65]">Idle</span>
+                </div>
+
+                <button
+                    type="button"
+                    onclick="publishVoiceNote()"
+                    class="w-full bg-[#1e6b4b] hover:bg-[#17553b] text-white font-extrabold py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-sm transition"
+                >
+                    Publish Voice Note
+                </button>
+
+                <div class="border-t border-[#efe4d4] pt-3">
+                    <p class="text-[10px] text-[#5f6c65] font-bold uppercase mb-2">Published Voice Notes</p>
+                    <div id="admin-voice-list" class="space-y-2"></div>
+                </div>
+            </section>
+
+            <!-- IMAGE SLIDERS GALLERY -->
+            <section class="bg-white rounded-2xl p-4 shadow-sm border border-[#e6d9c6] space-y-2">
+                <h3 class="font-extrabold text-xs text-[#d96b27] uppercase tracking-wider mb-2">Banner Slider Slots (1–6)</h3>
+                <div class="space-y-2" id="slider-inputs-zone"></div>
+            </section>
+        </div>
+
+        <!-- GAMES TAB -->
+        <div id="tab-games" class="space-y-4 hidden">
+            <section class="bg-white rounded-2xl p-4 shadow-sm border border-[#e6d9c6] space-y-3">
+                <h3 class="font-extrabold text-xs text-[#d96b27] uppercase tracking-wider">Add / Edit Market Entry</h3>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="col-span-2">
+                        <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">Market Name</label>
+                        <input type="text" id="mkt-name" placeholder="MORNING MARKET" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs font-bold uppercase outline-none focus:border-[#d96b27]">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">Serial No.</label>
+                        <input type="number" id="mkt-serial" placeholder="1" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs font-mono outline-none focus:border-[#d96b27]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">Date / Schedule Label</label>
+                    <input type="text" id="mkt-date" placeholder="14 Dec 2026" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs font-mono outline-none focus:border-[#1e6b4b]">
+                </div>
+
+                <div class="space-y-2">
+                    <div>
+                        <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">OTC Value</label>
+                        <input type="text" id="mkt-otc" placeholder="2 • 7" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs font-mono font-bold outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">Jodi Value</label>
+                        <input type="text" id="mkt-jodi" placeholder="24 • 79" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs font-mono font-bold outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-[#5f6c65] font-bold uppercase mb-1">Panel Value</label>
+                        <input type="text" id="mkt-panel" placeholder="147 • 369" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2 text-xs font-mono font-bold outline-none">
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    onclick="addOrUpdateMarket()"
+                    class="w-full bg-gradient-to-r from-[#d96b27] to-[#1e6b4b] text-white font-extrabold py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-sm transition"
+                >
+                    Save Market Entry
+                </button>
+            </section>
+
+            <div id="admin-markets-list" class="space-y-2"></div>
+        </div>
+
+        <!-- USERS TAB -->
+        <div id="tab-users" class="space-y-4 hidden">
+            <section class="bg-white p-3.5 rounded-2xl shadow-sm border border-[#e6d9c6] flex flex-col space-y-2.5">
+                <input
+                    type="text"
+                    id="user-search-bar"
+                    oninput="triggerUserFilterDisplay()"
+                    placeholder="Search member by name or mobile..."
+                    class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl p-2.5 text-xs text-[#1f2924] font-semibold outline-none focus:border-[#d96b27]"
+                >
+                <div class="bg-[#e8f2ed] rounded-xl px-3 py-2 flex justify-between items-center text-[11px] font-bold text-[#1e6b4b] border border-[#1e6b4b]/20">
+                    <span>Total Registered Members:</span>
+                    <span id="label-total-users" class="bg-[#1e6b4b] text-white px-2.5 py-0.5 rounded-md font-extrabold font-mono">0</span>
+                </div>
+            </section>
+
+            <section class="bg-[#fff8ec] rounded-2xl p-4 border border-[#ebd4b0] space-y-2">
+                <h3 class="font-extrabold text-xs text-[#c45b1a] uppercase tracking-wider">Pending Payment Requests</h3>
+                <div id="deposit-queue-zone" class="space-y-2"></div>
+            </section>
+
+            <section class="bg-white rounded-2xl p-4 shadow-sm border border-[#e6d9c6] space-y-3">
+                <h3 class="font-extrabold text-xs text-[#5f6c65] uppercase tracking-wider">Members Directory</h3>
+                <div id="users-directory-zone" class="space-y-3"></div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="bg-white border-t border-[#e6d9c6] grid grid-cols-3 text-center text-[11px] font-bold text-[#7a827c] shrink-0 z-40">
+        <button type="button" onclick="openTab('system')" id="nav-system" class="py-3 border-t-2 border-[#d96b27] text-[#d96b27] transition">Settings</button>
+        <button type="button" onclick="openTab('games')" id="nav-games" class="py-3 border-t-2 border-transparent hover:text-[#1f2924] transition">Markets</button>
+        <button type="button" onclick="openTab('users')" id="nav-users" class="py-3 border-t-2 border-transparent hover:text-[#1f2924] relative transition">
+            Members
+            <span id="req-dot" class="hidden absolute top-2 right-6 w-2 h-2 bg-[#d96b27] rounded-full"></span>
+        </button>
+    </nav>
+
+</div>
+
+<script>
+    const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/rudraksh-d74c3.firebasestorage.app/o/WhatsApp%20Image%202026-12-14%20at%2011.54.22%20AM.jpeg?alt=media&token=b83f2cc5-db94-4744-86a0-1f38d97f30f1";
+
+    // Local/placeholder state (Firebase removed; connect your database/storage later)
+    const DEFAULT_ADMIN_CONFIG = {
+        notice_text: "Welcome to PARISHRAM Admin Console.",
+        price_day: "1100",
+        price_week: "5100",
+        upi_address: "parishram@upi",
+        support_phone: "919113224019",
+        admin_pin: "9999",
+        watermark_phone: "PARISHRAM",
+        slider_images: [LOGO_URL]
+    };
+
+    let masterAdminPin = DEFAULT_ADMIN_CONFIG.admin_pin;
+    let globalMarketsCache = {
+        "MORNING MARKET": {
+            serialNo: 1,
+            gameDate: "14 Dec 2026",
+            otcValue: "2 • 7",
+            jodiValue: "24 • 79",
+            panelValue: "147 • 369"
+        }
+    };
+    let cachedLinksList = [];
+    let cachedVoicesList = [];
+    let cachedDepositsList = [];
+    let cachedUsersList = [
+        {
+            id: "9876543210",
+            name: "Sample Member",
+            mobile: "9876543210",
+            subscription: "inactive",
+            joinedAt: Date.now()
+        }
+    ];
+
+    let mediaRecorderEngine = null;
+    let registeredAudioChunks = [];
+
+    // Build 1-6 slider slot inputs
+    const inputsZone = document.getElementById("slider-inputs-zone");
+    inputsZone.innerHTML = "";
+    for (let i = 1; i <= 6; i++) {
+        inputsZone.innerHTML += `
+            <div class="bg-[#faf6ee] p-2.5 rounded-xl border border-[#e4d6c2] flex flex-col space-y-1.5">
+                <div class="flex justify-between items-center text-[9px] text-[#5f6c65] font-bold">
+                    <span>SLOT ${i}</span>
+                    <span id="status-${i}" class="text-[#7a827c]">Empty</span>
+                </div>
+                <input type="text" id="slide-${i}" placeholder="Banner image URL..." class="w-full bg-white border border-[#dfd2be] rounded-lg px-2 py-1 text-[11px] text-[#1f2924] outline-none">
+                <div class="flex space-x-2">
+                    <input type="file" id="file-${i}" accept="image/*" onchange="uploadImageFromGallery(${i})" class="text-[9px] text-[#5f6c65] file:py-1 file:px-2 file:rounded file:border-0 file:bg-[#fdf0e6] file:text-[#d96b27] font-bold cursor-pointer flex-1">
+                    <button type="button" onclick="clearImageSlot(${i})" class="bg-[#fde8e8] text-[#b91c1c] px-2.5 py-0.5 rounded text-[10px] font-bold">Clear</button>
+                </div>
+            </div>
+        `;
+    }
+
+    window.addEventListener("DOMContentLoaded", checkAdminPersistence);
+
+    function checkAdminPersistence() {
+        if (localStorage.getItem("admin_session_auth") === "verified") {
+            document.getElementById("admin-gate").classList.add("hidden");
+            loadLiveHooks();
+        }
+    }
+
+    window.unlockAdminPanel = function () {
+        const pinInput = document.getElementById("gate-pin").value.trim();
+        const savedPin = localStorage.getItem("admin_custom_pin") || masterAdminPin;
+        if (pinInput === savedPin) {
+            localStorage.setItem("admin_session_auth", "verified");
+            document.getElementById("admin-gate").classList.add("hidden");
+            loadLiveHooks();
+        } else {
+            alert("Incorrect Admin PIN.");
+        }
+    };
+
+    window.handleAdminLogout = function () {
+        localStorage.removeItem("admin_session_auth");
+        window.location.reload();
+    };
+
+    window.openTab = function (tabId) {
+        ["system", "games", "users"].forEach((t) => {
+            document.getElementById("tab-" + t).classList.add("hidden");
+            document.getElementById("nav-" + t).className = "py-3 border-t-2 border-transparent hover:text-[#1f2924] transition";
+        });
+        document.getElementById("tab-" + tabId).classList.remove("hidden");
+        document.getElementById("nav-" + tabId).className = "py-3 border-t-2 border-[#d96b27] text-[#d96b27] transition";
+    };
+
+    window.saveSystemConfig = function () {
+        const newPin = document.getElementById("cfg-pin").value.trim();
+        if (newPin && newPin.length === 4 && !isNaN(newPin)) {
+            localStorage.setItem("admin_custom_pin", newPin);
+            masterAdminPin = newPin;
+        }
+        alert("Settings updated locally (connect Firebase/backend to persist).");
+    };
+
+    window.publishAppShortcutLink = function () {
+        const headline = document.getElementById("link-headline").value.trim();
+        const targetUrl = document.getElementById("link-target-url").value.trim();
+        if (!headline || !targetUrl) {
+            return alert("Please enter both a link headline and a URL.");
+        }
+        cachedLinksList.unshift({
+            id: "link_" + Date.now(),
+            headline,
+            url: targetUrl
+        });
+        document.getElementById("link-headline").value = "";
+        document.getElementById("link-target-url").value = "";
+        renderLinksList();
+    };
+
+    window.deleteAppShortcutLink = function (id) {
+        cachedLinksList = cachedLinksList.filter((item) => item.id !== id);
+        renderLinksList();
+    };
+
+    function renderLinksList() {
+        const container = document.getElementById("admin-links-list");
+        container.innerHTML = "";
+        cachedLinksList.forEach((linkObj) => {
+            container.innerHTML += `
+                <div class="bg-[#faf6ee] border border-[#e4d6c2] p-2.5 rounded-xl flex items-center justify-between text-xs">
+                    <div class="overflow-hidden mr-2">
+                        <p class="font-bold text-[#1f2924] truncate">${linkObj.headline}</p>
+                        <p class="text-[9px] text-[#5f6c65] font-mono truncate">${linkObj.url}</p>
+                    </div>
+                    <button type="button" onclick="deleteAppShortcutLink('${linkObj.id}')" class="bg-[#fde8e8] text-[#b91c1c] font-bold text-[10px] px-2.5 py-1 rounded-lg shrink-0">Remove</button>
+                </div>
+            `;
+        });
+    }
+
+    window.initiateMicrophoneRecording = async function () {
+        registeredAudioChunks = [];
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const options = MediaRecorder.isTypeSupported("audio/mp4")
+                ? { mimeType: "audio/mp4" }
+                : { mimeType: "audio/webm" };
+
+            mediaRecorderEngine = new MediaRecorder(stream, options);
+            mediaRecorderEngine.ondataavailable = (e) => {
+                if (e.data.size > 0) registeredAudioChunks.push(e.data);
+            };
+
+            mediaRecorderEngine.onstop = () => {
+                const audioBlob = new Blob(registeredAudioChunks, { type: mediaRecorderEngine.mimeType });
+                const localAudioUrl = URL.createObjectURL(audioBlob);
+                document.getElementById("rec-preview-zone").classList.remove("hidden");
+                document.getElementById("audio-playback-preview").src = localAudioUrl;
+                document.getElementById("voice-url").value = localAudioUrl;
+                const status = document.getElementById("voice-upload-status");
+                status.textContent = "READY";
+                status.className = "text-[#1e6b4b] font-bold text-[9px]";
+            };
+
+            mediaRecorderEngine.start();
+            document.getElementById("btn-start-rec").textContent = "Recording...";
+            document.getElementById("btn-stop-rec").disabled = false;
+            document.getElementById("btn-stop-rec").className = "bg-[#1e6b4b] text-white font-bold text-[10px] px-3 py-1.5 rounded-lg uppercase";
+        } catch (err) {
+            alert("Microphone access was not granted.");
+        }
+    };
+
+    window.stopMicrophoneRecording = function () {
+        if (mediaRecorderEngine && mediaRecorderEngine.state !== "inactive") {
+            mediaRecorderEngine.stop();
+            mediaRecorderEngine.stream.getTracks().forEach((track) => track.stop());
+            document.getElementById("btn-start-rec").textContent = "Start Record";
+            document.getElementById("btn-stop-rec").disabled = true;
+            document.getElementById("btn-stop-rec").className = "bg-[#e4d8c5] text-[#7a827c] font-bold text-[10px] px-3 py-1.5 rounded-lg uppercase";
+        }
+    };
+
+    window.uploadVoiceFileToServer = function () {
+        const file = document.getElementById("voice-file-input").files[0];
+        const status = document.getElementById("voice-upload-status");
+        if (!file) return;
+        document.getElementById("voice-url").value = URL.createObjectURL(file);
+        status.textContent = "READY";
+        status.className = "text-[#1e6b4b] font-bold text-[9px]";
+    };
+
+    window.publishVoiceNote = function () {
+        let title = document.getElementById("voice-title").value.trim();
+        const url = document.getElementById("voice-url").value.trim();
+        if (!url) return alert("Please record an audio note or provide a file link.");
+
+        if (!title) {
+            const now = new Date();
+            title = "Voice Note (" + now.toLocaleDateString() + " " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ")";
+        }
+
+        cachedVoicesList.unshift({
+            id: "voice_" + Date.now(),
+            title,
+            url
+        });
+
+        document.getElementById("voice-title").value = "";
+        document.getElementById("voice-url").value = "";
+        document.getElementById("voice-file-input").value = "";
+        document.getElementById("voice-upload-status").textContent = "Idle";
+        document.getElementById("rec-preview-zone").classList.add("hidden");
+        renderVoicesList();
+    };
+
+    window.deleteVoiceNote = function (id) {
+        cachedVoicesList = cachedVoicesList.filter((v) => v.id !== id);
+        renderVoicesList();
+    };
+
+    function renderVoicesList() {
+        const container = document.getElementById("admin-voice-list");
+        container.innerHTML = "";
+        cachedVoicesList.forEach((v) => {
+            container.innerHTML += `
+                <div class="bg-[#faf6ee] border border-[#e4d6c2] p-2.5 rounded-xl flex items-center justify-between text-xs">
+                    <p class="font-bold text-[#1f2924] truncate mr-2">${v.title}</p>
+                    <button type="button" onclick="deleteVoiceNote('${v.id}')" class="bg-[#fde8e8] text-[#b91c1c] font-bold text-[10px] px-2.5 py-1 rounded-lg shrink-0">Remove</button>
+                </div>
+            `;
+        });
+    }
+
+    window.uploadImageFromGallery = function (slot) {
+        const file = document.getElementById(`file-${slot}`).files[0];
+        const label = document.getElementById(`status-${slot}`);
+        if (!file) return;
+        document.getElementById(`slide-${slot}`).value = URL.createObjectURL(file);
+        label.textContent = "Selected";
+        label.className = "text-[#1e6b4b] font-bold";
+    };
+
+    window.clearImageSlot = function (slot) {
+        document.getElementById(`slide-${slot}`).value = "";
+        document.getElementById(`file-${slot}`).value = "";
+        const label = document.getElementById(`status-${slot}`);
+        label.textContent = "Cleared";
+        label.className = "text-[#b91c1c] font-bold";
+    };
+
+    window.addOrUpdateMarket = function () {
+        const name = document.getElementById("mkt-name").value.trim().toUpperCase();
+        if (!name) return alert("Please enter a Market Name.");
+
+        globalMarketsCache[name] = {
+            serialNo: Number(document.getElementById("mkt-serial").value) || 999,
+            gameDate: document.getElementById("mkt-date").value.trim() || "--",
+            otcValue: document.getElementById("mkt-otc").value.trim(),
+            jodiValue: document.getElementById("mkt-jodi").value.trim(),
+            panelValue: document.getElementById("mkt-panel").value.trim()
+        };
+        renderAdminMarkets();
+    };
+
+    window.populateMarketForm = function (name) {
+        const m = globalMarketsCache[name];
+        if (!m) return;
+        document.getElementById("mkt-name").value = name;
+        document.getElementById("mkt-serial").value = m.serialNo || "";
+        document.getElementById("mkt-date").value = m.gameDate || "";
+        document.getElementById("mkt-otc").value = m.otcValue || "";
+        document.getElementById("mkt-jodi").value = m.jodiValue || "";
+        document.getElementById("mkt-panel").value = m.panelValue || "";
+    };
+
+    window.deleteMarket = function (name) {
+        delete globalMarketsCache[name];
+        renderAdminMarkets();
+    };
+
+    function renderAdminMarkets() {
+        const list = document.getElementById("admin-markets-list");
+        list.innerHTML = "";
+        const sortedEntries = Object.entries(globalMarketsCache).sort(
+            (a, b) => (Number(a[1].serialNo) || 999) - (Number(b[1].serialNo) || 999)
+        );
+        sortedEntries.forEach(([id, m]) => {
+            list.innerHTML += `
+                <div class="bg-white p-3 rounded-xl border border-[#e6d9c6] flex justify-between items-center cursor-pointer hover:border-[#d96b27] transition" onclick="populateMarketForm('${id}')">
+                    <div>
+                        <span class="text-xs font-extrabold text-[#d96b27] font-mono mr-1.5">[${m.serialNo}]</span>
+                        <span class="font-bold text-[#1f2924] text-xs uppercase">${id}</span>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); deleteMarket('${id}')" class="text-[#b91c1c] text-xs font-bold">Delete</button>
+                </div>
+            `;
+        });
+    }
+
+    window.triggerUserFilterDisplay = function () {
+        const query = (document.getElementById("user-search-bar").value || "").trim().toLowerCase();
+        const zone = document.getElementById("users-directory-zone");
+        zone.innerHTML = "";
+
+        const filtered = cachedUsersList.filter((u) => {
+            const nameMatch = (u.name || "").toLowerCase().includes(query);
+            const mobileMatch = (u.mobile || u.id || "").toLowerCase().includes(query);
+            return nameMatch || mobileMatch;
+        });
+
+        if (filtered.length === 0) {
+            zone.innerHTML = `<p class="text-xs text-[#7a827c] text-center py-3">No matching members found.</p>`;
+            return;
+        }
+
+        filtered.forEach((u) => {
+            const isActive = u.subscription === "active";
+            zone.innerHTML += `
+                <div class="bg-[#faf6ee] border border-[#e4d6c2] rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-[#1f2924] truncate">${u.name || "Member"}</p>
+                        <p class="text-[11px] text-[#5f6c65] font-mono">${u.mobile || u.id}</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase shrink-0 ${
+                        isActive
+                            ? "bg-[#e3f0ea] text-[#1e6b4b]"
+                            : "bg-[#fdf0e6] text-[#c85d1c]"
+                    }">
+                        ${isActive ? "Active" : "Inactive"}
+                    </span>
+                </div>
+            `;
+        });
+    };
+
+    function renderDepositsQueue() {
+        const zone = document.getElementById("deposit-queue-zone");
+        const dot = document.getElementById("req-dot");
+        if (cachedDepositsList.length === 0) {
+            dot.classList.add("hidden");
+            zone.innerHTML = `<p class="text-[11px] text-[#7a827c]">No pending payment requests.</p>`;
+        } else {
+            dot.classList.remove("hidden");
+            zone.innerHTML = cachedDepositsList
+                .map((d) => `<div class="bg-white p-2.5 rounded-xl border border-[#ebd4b0] text-xs font-semibold">${d.label}</div>`)
+                .join("");
+        }
+    }
+
+    function loadLiveHooks() {
+        document.getElementById("cfg-notice").value = DEFAULT_ADMIN_CONFIG.notice_text;
+        document.getElementById("cfg-p-day").value = DEFAULT_ADMIN_CONFIG.price_day;
+        document.getElementById("cfg-p-week").value = DEFAULT_ADMIN_CONFIG.price_week;
+        document.getElementById("cfg-upi").value = DEFAULT_ADMIN_CONFIG.upi_address;
+        document.getElementById("cfg-support-phone").value = DEFAULT_ADMIN_CONFIG.support_phone;
+        document.getElementById("cfg-pin").value = localStorage.getItem("admin_custom_pin") || DEFAULT_ADMIN_CONFIG.admin_pin;
+        document.getElementById("cfg-watermark").value = DEFAULT_ADMIN_CONFIG.watermark_phone;
+
+        document.getElementById("slide-1").value = LOGO_URL;
+        document.getElementById("status-1").textContent = "Active";
+        document.getElementById("status-1").className = "text-[#1e6b4b] font-bold";
+
+        document.getElementById("label-total-users").textContent = cachedUsersList.length;
+        renderLinksList();
+        renderVoicesList();
+        renderAdminMarkets();
+        renderDepositsQueue();
+        triggerUserFilterDisplay();
+    }
+</script>
+</body>
+</html>
