@@ -3,32 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PARISHRAM - Secure Portal</title>
+    <title>PARISHRAM - Member Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-canvas: #0b1120;
-            --surface-card: #111827;
-            --surface-elevated: #1e293b;
-            --accent-primary: #4f46e5;
-            --accent-secondary: #0ea5e9;
-            --accent-success: #10b981;
+            --cream-bg: #f6f0e4;
+            --cream-surface: #fdfaf3;
+            --cream-card: #ffffff;
+            --terracotta: #d96b27;
+            --terracotta-soft: #f5e6d8;
+            --forest: #1e6b4b;
+            --forest-soft: #e3f0ea;
+            --ink-dark: #1f2924;
+            --ink-muted: #5f6c65;
         }
 
         body {
-            background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.16), transparent 45%),
-                        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.12), transparent 45%),
-                        #070b14;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(217, 107, 39, 0.14), transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(30, 107, 75, 0.14), transparent 44%),
+                linear-gradient(145deg, #f7f1e5 0%, #efe6d5 100%);
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             margin: 0;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: #f8fafc;
+            color: var(--ink-dark);
         }
 
         .app-shell {
@@ -36,14 +40,16 @@
             max-width: 440px;
             height: 100vh;
             max-height: 860px;
-            background: #0f172a;
+            background: var(--cream-surface);
             display: flex;
             flex-direction: column;
             position: relative;
             overflow: hidden;
-            border-radius: 28px;
-            border: 1px solid rgba(148, 163, 184, 0.14);
-            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.75);
+            border-radius: 30px;
+            border: 1px solid rgba(217, 107, 39, 0.18);
+            box-shadow:
+                0 24px 50px -12px rgba(45, 38, 28, 0.16),
+                0 4px 16px rgba(30, 107, 75, 0.06);
         }
 
         @media (max-width: 480px) {
@@ -54,6 +60,63 @@
             }
         }
 
+        /* Unique Circular Logo Orbit & Gentle Float Animations */
+        @keyframes orbit-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        @keyframes pulse-halo {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(217, 107, 39, 0.22), 0 10px 25px -5px rgba(30, 107, 75, 0.18);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(217, 107, 39, 0), 0 14px 28px -5px rgba(30, 107, 75, 0.24);
+            }
+        }
+
+        .logo-orbit-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            animation: float-gentle 4.5s ease-in-out infinite;
+        }
+
+        .logo-orbit-ring {
+            position: absolute;
+            inset: -7px;
+            border-radius: 9999px;
+            border: 1.5px dashed rgba(217, 107, 39, 0.45);
+            border-top-color: #1e6b4b;
+            border-bottom-color: #d96b27;
+            animation: orbit-spin 18s linear infinite;
+            pointer-events: none;
+        }
+
+        .logo-circle-frame {
+            border-radius: 9999px;
+            overflow: hidden;
+            background: #ffffff;
+            padding: 4px;
+            border: 2.5px solid #e7d9c4;
+            animation: pulse-halo 3.6s ease-in-out infinite;
+        }
+
+        .logo-circle-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Slider */
         .slider-track {
             display: flex;
             width: 100%;
@@ -70,26 +133,27 @@
             width: 100%;
             height: 100%;
             scroll-snap-align: start;
-            object-fit: cover;
-            background-color: #1e293b;
+            object-fit: contain;
+            background-color: #f4ece0;
         }
 
+        /* Loading Screen */
         #loading-screen {
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+            background: radial-gradient(circle at top, #fdf9f1 0%, #f3eadb 100%);
             z-index: 100;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.35s ease, visibility 0.35s ease;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
         }
 
         .progress-track {
             width: 170px;
-            height: 3px;
-            background-color: rgba(148, 163, 184, 0.18);
+            height: 4px;
+            background-color: rgba(30, 107, 75, 0.14);
             border-radius: 9999px;
             overflow: hidden;
             margin-top: 22px;
@@ -99,7 +163,7 @@
         .progress-thumb {
             width: 45%;
             height: 100%;
-            background: linear-gradient(90deg, #4f46e5, #0ea5e9, #10b981);
+            background: linear-gradient(90deg, #d96b27, #1e6b4b);
             border-radius: 9999px;
             position: absolute;
             animation: slide-progress 1.5s infinite ease-in-out;
@@ -111,11 +175,22 @@
             100% { left: 100%; width: 40%; }
         }
 
+        /* Subtle Button Sheen */
+        .btn-brand-primary {
+            background: linear-gradient(135deg, #d96b27 0%, #c65d1e 48%, #1e6b4b 100%);
+            background-size: 160% 160%;
+            transition: all 0.3s ease;
+        }
+        .btn-brand-primary:hover {
+            background-position: right center;
+            box-shadow: 0 12px 24px -8px rgba(30, 107, 75, 0.42);
+        }
+
         .custom-scroll::-webkit-scrollbar {
             width: 4px;
         }
         .custom-scroll::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.25);
+            background: rgba(217, 107, 39, 0.25);
             border-radius: 9999px;
         }
     </style>
@@ -127,15 +202,17 @@
     <!-- SPLASH / LOADING OVERLAY -->
     <div id="loading-screen">
         <div class="flex flex-col items-center px-6 text-center">
-            <div class="w-24 h-24 rounded-2xl bg-slate-800/90 border border-indigo-400/25 p-2 flex items-center justify-center shadow-xl">
-                <img
-                    src="https://firebasestorage.googleapis.com/v0/b/rudraksh-d74c3.firebasestorage.app/o/WhatsApp%20Image%202026-12-14%20at%2011.54.22%20AM.jpeg?alt=media&token=b83f2cc5-db94-4744-86a0-1f38d97f30f1"
-                    alt="PARISHRAM Logo"
-                    class="w-full h-full object-contain rounded-xl"
-                >
+            <div class="logo-orbit-wrapper">
+                <div class="logo-orbit-ring"></div>
+                <div class="logo-circle-frame w-32 h-32">
+                    <img
+                        src="https://firebasestorage.googleapis.com/v0/b/rudraksh-d74c3.firebasestorage.app/o/WhatsApp%20Image%202026-12-14%20at%2011.54.22%20AM.jpeg?alt=media&token=b83f2cc5-db94-4744-86a0-1f38d97f30f1"
+                        alt="PARISHRAM Logo"
+                    >
+                </div>
             </div>
-            <h2 class="text-2xl font-extrabold tracking-[0.2em] text-white uppercase mt-4">PARISHRAM</h2>
-            <p class="text-[11px] text-slate-400 font-medium tracking-wider uppercase mt-1">Initializing Workspace</p>
+            <h2 class="text-2xl font-extrabold tracking-[0.22em] text-[#1f2924] uppercase mt-5">PARISHRAM</h2>
+            <p class="text-[11px] text-[#5f6c65] font-semibold tracking-wider uppercase mt-1">Preparing Your Workspace</p>
             <div class="progress-track">
                 <div class="progress-thumb"></div>
             </div>
@@ -149,46 +226,50 @@
 
             <!-- HEADER BRANDING -->
             <header class="flex flex-col items-center justify-center pt-2 pb-1 text-center">
-                <div class="relative p-1.5 rounded-2xl bg-gradient-to-tr from-indigo-500/30 via-sky-500/20 to-emerald-500/30 border border-slate-700/80 shadow-lg mb-2.5">
-                    <img
-                        src="https://firebasestorage.googleapis.com/v0/b/rudraksh-d74c3.firebasestorage.app/o/WhatsApp%20Image%202026-12-14%20at%2011.54.22%20AM.jpeg?alt=media&token=b83f2cc5-db94-4744-86a0-1f38d97f30f1"
-                        alt="PARISHRAM Emblem"
-                        class="w-16 h-16 object-contain rounded-xl bg-slate-900"
-                    >
+                <div class="logo-orbit-wrapper mb-3">
+                    <div class="logo-orbit-ring"></div>
+                    <div class="logo-circle-frame w-28 h-28">
+                        <img
+                            src="https://firebasestorage.googleapis.com/v0/b/rudraksh-d74c3.firebasestorage.app/o/WhatsApp%20Image%202026-12-14%20at%2011.54.22%20AM.jpeg?alt=media&token=b83f2cc5-db94-4744-86a0-1f38d97f30f1"
+                            alt="PARISHRAM Emblem"
+                        >
+                    </div>
                 </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-[0.18em] bg-gradient-to-r from-white via-indigo-200 to-emerald-300 bg-clip-text text-transparent uppercase">
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-[0.2em] bg-gradient-to-r from-[#c85a17] via-[#8c5828] to-[#1e6b4b] bg-clip-text text-transparent uppercase">
                     PARISHRAM
                 </h1>
-                <div class="inline-flex items-center gap-2 mt-1.5 px-3 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-400/25">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <span class="text-[10px] font-semibold uppercase tracking-widest text-indigo-200">
-                        Dedicated Member Access
+
+                <div class="inline-flex items-center gap-2 mt-1.5 px-3.5 py-1 rounded-full bg-[#e8f2ed] border border-[#1e6b4b]/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#d96b27]"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#1e6b4b]">
+                        Trusted Member Portal
                     </span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#1e6b4b]"></span>
                 </div>
             </header>
 
             <!-- FEATURE BANNER SLIDER -->
-            <div class="relative w-full h-36 rounded-2xl overflow-hidden bg-slate-800/80 border border-slate-700/70 shadow-inner">
+            <div class="relative w-full h-36 rounded-2xl overflow-hidden bg-[#f4ece0] border border-[#e3d5bf] shadow-inner">
                 <div id="index-slider-container" class="slider-track">
                     <img
                         src="https://firebasestorage.googleapis.com/v0/b/rudraksh-d74c3.firebasestorage.app/o/WhatsApp%20Image%202026-12-14%20at%2011.54.22%20AM.jpeg?alt=media&token=b83f2cc5-db94-4744-86a0-1f38d97f30f1"
-                        class="slide-item object-contain p-3"
+                        class="slide-item p-2"
                         alt="PARISHRAM Highlight"
                     >
                 </div>
-                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
             </div>
 
             <!-- AUTHENTICATION CARD -->
-            <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 shadow-xl space-y-4">
+            <section class="bg-white/95 border border-[#e6d9c6] rounded-3xl p-5 shadow-[0_10px_30px_-10px_rgba(65,50,30,0.08)] space-y-4">
 
                 <!-- MODE SWITCHER -->
-                <div class="grid grid-cols-2 p-1 bg-slate-950/90 border border-slate-800 rounded-xl font-semibold text-xs text-center">
+                <div class="grid grid-cols-2 p-1 bg-[#f5eee2] border border-[#e5d8c3] rounded-xl font-bold text-xs text-center">
                     <button
                         type="button"
                         onclick="toggleFormAuthMode('login')"
                         id="btn-tab-login"
-                        class="py-2.5 rounded-lg transition-all bg-indigo-600 text-white shadow"
+                        class="py-2.5 rounded-lg transition-all bg-[#d96b27] text-white shadow-sm"
                     >
                         Log In
                     </button>
@@ -196,7 +277,7 @@
                         type="button"
                         onclick="toggleFormAuthMode('register')"
                         id="btn-tab-register"
-                        class="py-2.5 rounded-lg transition-all text-slate-400 hover:text-slate-200"
+                        class="py-2.5 rounded-lg transition-all text-[#5f6c65] hover:text-[#1f2924]"
                     >
                         Create Account
                     </button>
@@ -206,20 +287,20 @@
                 <div class="space-y-3">
                     <!-- FULL NAME (REGISTER ONLY) -->
                     <div id="field-name-block" class="hidden">
-                        <label for="user-name" class="block text-[11px] text-slate-400 font-semibold uppercase tracking-wider mb-1.5 px-1">
+                        <label for="user-name" class="block text-[11px] text-[#5f6c65] font-bold uppercase tracking-wider mb-1.5 px-1">
                             Full Name
                         </label>
                         <input
                             type="text"
                             id="user-name"
                             placeholder="Enter your full name"
-                            class="w-full bg-slate-950/70 border border-slate-700/80 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-3.5 py-3 text-xs text-white placeholder-slate-500 font-medium outline-none transition"
+                            class="w-full bg-[#faf6ee] border border-[#dfd2be] focus:border-[#d96b27] focus:bg-white focus:ring-2 focus:ring-[#d96b27]/15 rounded-xl px-3.5 py-3 text-xs text-[#1f2924] placeholder-[#9aa39e] font-semibold outline-none transition"
                         >
                     </div>
 
                     <!-- MOBILE NUMBER -->
                     <div>
-                        <label for="user-mobile" class="block text-[11px] text-slate-400 font-semibold uppercase tracking-wider mb-1.5 px-1">
+                        <label for="user-mobile" class="block text-[11px] text-[#5f6c65] font-bold uppercase tracking-wider mb-1.5 px-1">
                             Mobile Number
                         </label>
                         <input
@@ -228,13 +309,13 @@
                             inputmode="numeric"
                             maxlength="10"
                             placeholder="10-digit mobile number"
-                            class="w-full bg-slate-950/70 border border-slate-700/80 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-3.5 py-3 text-xs text-white placeholder-slate-500 font-mono font-semibold tracking-widest outline-none transition"
+                            class="w-full bg-[#faf6ee] border border-[#dfd2be] focus:border-[#d96b27] focus:bg-white focus:ring-2 focus:ring-[#d96b27]/15 rounded-xl px-3.5 py-3 text-xs text-[#1f2924] placeholder-[#9aa39e] font-mono font-bold tracking-widest outline-none transition"
                         >
                     </div>
 
                     <!-- 4-DIGIT PIN -->
                     <div>
-                        <label for="user-pin" class="block text-[11px] text-slate-400 font-semibold uppercase tracking-wider mb-1.5 px-1">
+                        <label for="user-pin" class="block text-[11px] text-[#5f6c65] font-bold uppercase tracking-wider mb-1.5 px-1">
                             4-Digit Access PIN
                         </label>
                         <input
@@ -243,7 +324,7 @@
                             inputmode="numeric"
                             maxlength="4"
                             placeholder="••••"
-                            class="w-full bg-slate-950/70 border border-slate-700/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-xl px-3.5 py-3 text-center text-lg text-white placeholder-slate-500 font-mono font-bold tracking-[0.45em] outline-none transition"
+                            class="w-full bg-[#faf6ee] border border-[#dfd2be] focus:border-[#1e6b4b] focus:bg-white focus:ring-2 focus:ring-[#1e6b4b]/15 rounded-xl px-3.5 py-3 text-center text-lg text-[#1f2924] placeholder-[#9aa39e] font-mono font-bold tracking-[0.45em] outline-none transition"
                         >
                     </div>
                 </div>
@@ -255,7 +336,7 @@
                         href="https://wa.me/919113224019?text=Reset%20my%20PARISHRAM%20PIN"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="text-[11px] text-sky-400 hover:text-sky-300 font-semibold tracking-wide hover:underline transition"
+                        class="text-[11px] text-[#1e6b4b] hover:text-[#d96b27] font-bold tracking-wide hover:underline transition"
                     >
                         Forgot PIN?
                     </a>
@@ -266,7 +347,7 @@
                     type="button"
                     onclick="handleUserAuthentication()"
                     id="btn-auth-submit"
-                    class="w-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-bold py-3.5 rounded-2xl tracking-wider text-xs uppercase shadow-lg shadow-indigo-950/60 transition-all active:scale-[0.99]"
+                    class="w-full btn-brand-primary text-white font-extrabold py-3.5 rounded-2xl tracking-wider text-xs uppercase shadow-md active:scale-[0.99]"
                 >
                     Continue to PARISHRAM
                 </button>
@@ -274,8 +355,8 @@
         </div>
 
         <!-- FOOTER -->
-        <footer class="px-4 py-3.5 text-center border-t border-slate-800/70">
-            <p class="text-[10px] text-slate-500 font-medium tracking-wider uppercase">
+        <footer class="px-4 py-3.5 text-center border-t border-[#e8dcc8] bg-[#f8f2e7]/80">
+            <p class="text-[10px] text-[#7a827c] font-semibold tracking-wider uppercase">
                 © PARISHRAM. All rights reserved.
             </p>
         </footer>
@@ -300,14 +381,14 @@
         const forgotBlock = document.getElementById("forgot-pin-block");
 
         if (mode === "login") {
-            btnLogin.className = "py-2.5 rounded-lg transition-all bg-indigo-600 text-white shadow";
-            btnRegister.className = "py-2.5 rounded-lg transition-all text-slate-400 hover:text-slate-200";
+            btnLogin.className = "py-2.5 rounded-lg transition-all bg-[#d96b27] text-white shadow-sm";
+            btnRegister.className = "py-2.5 rounded-lg transition-all text-[#5f6c65] hover:text-[#1f2924]";
             nameBlock.classList.add("hidden");
             forgotBlock.classList.remove("hidden");
             btnSubmit.textContent = "Continue to PARISHRAM";
         } else {
-            btnRegister.className = "py-2.5 rounded-lg transition-all bg-emerald-600 text-white shadow";
-            btnLogin.className = "py-2.5 rounded-lg transition-all text-slate-400 hover:text-slate-200";
+            btnRegister.className = "py-2.5 rounded-lg transition-all bg-[#1e6b4b] text-white shadow-sm";
+            btnLogin.className = "py-2.5 rounded-lg transition-all text-[#5f6c65] hover:text-[#1f2924]";
             nameBlock.classList.remove("hidden");
             forgotBlock.classList.add("hidden");
             btnSubmit.textContent = "Create Account & Continue";
@@ -329,7 +410,7 @@
                 overlay.style.opacity = "0";
                 overlay.style.visibility = "hidden";
             }
-        }, 900);
+        }, 1000);
     }
 
     function setupIndexImageSlider(images = []) {
@@ -342,7 +423,7 @@
         );
 
         if (cleanImages.length === 0) {
-            slider.innerHTML = `<img src="${LOGO_URL}" class="slide-item object-contain p-3" alt="PARISHRAM Banner">`;
+            slider.innerHTML = `<img src="${LOGO_URL}" class="slide-item p-2" alt="PARISHRAM Banner">`;
             return;
         }
 
@@ -351,7 +432,7 @@
             const img = document.createElement("img");
             img.src = url;
             img.alt = "PARISHRAM Slide";
-            img.className = "slide-item object-contain p-3";
+            img.className = "slide-item p-2";
             img.onerror = function () {
                 this.src = LOGO_URL;
             };
