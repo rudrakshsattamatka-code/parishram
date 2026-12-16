@@ -45,7 +45,7 @@
         .game-square-card {
             width: 100%;
             max-width: 400px;
-            min-height: 400px;
+            min-height: 420px;
             background: linear-gradient(155deg, #ffffff 0%, #fcf8f0 55%, #f6efe2 100%);
             border-radius: 32px;
             border: 2px solid rgba(197, 155, 39, 0.45);
@@ -57,7 +57,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             padding: 20px;
             position: relative;
             overflow: hidden;
@@ -89,6 +89,16 @@
         .card-layer {
             position: relative;
             z-index: 1;
+        }
+
+        /* Top Market Banner */
+        .market-banner {
+            background: linear-gradient(90deg, rgba(217, 107, 39, 0.12) 0%, rgba(255, 255, 255, 0.92) 50%, rgba(30, 107, 75, 0.12) 100%);
+            border: 1.5px solid rgba(197, 155, 39, 0.4);
+            border-radius: 18px;
+            padding: 7px 14px;
+            text-align: center;
+            box-shadow: 0 4px 12px -6px rgba(28, 35, 31, 0.12);
         }
 
         /* Live Pulse Dot */
@@ -164,7 +174,17 @@
         <!-- SQUARE GAME CARD -->
         <main class="game-square-card">
             
-            <!-- 1. TOP: LIVE DATE & TIME -->
+            <!-- 0. TOP MARKET NAME -->
+            <div class="card-layer market-banner">
+                <span class="block text-[9px] font-extrabold uppercase tracking-[0.26em] text-[#9e6b19] mb-0.5">
+                    MARKET
+                </span>
+                <div id="display-market" class="text-sm sm:text-base font-extrabold uppercase tracking-[0.16em] text-[#16211c] truncate">
+                    MAIN BAZAR
+                </div>
+            </div>
+
+            <!-- 1. LIVE DATE & TIME -->
             <div class="card-layer flex items-center justify-between bg-[#f4ece0]/90 border border-[#e2d2ba] rounded-full px-3.5 py-1.5 shadow-inner">
                 <div class="flex items-center gap-1.5">
                     <span id="status-dot" class="w-2 h-2 rounded-full bg-[#1e6b4b] live-dot"></span>
@@ -240,11 +260,17 @@
             <div class="flex items-center justify-between border-b border-[#e6d9c6] pb-3">
                 <div>
                     <h2 class="text-base font-extrabold text-[#1f2924] uppercase tracking-wider">Edit Game Card</h2>
-                    <p class="text-[11px] text-[#5f6c65]">कितने भी जोड़ी और पैनल डालें — ऑटो सेव होगा</p>
+                    <p class="text-[11px] text-[#5f6c65]">मार्केट नाम, जोड़ी और पैनल डालें — ऑटो सेव होगा</p>
                 </div>
                 <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-[#f2e8d9] text-[#1f2924] font-bold hover:bg-[#d96b27] hover:text-white transition cursor-pointer">
                     ✕
                 </button>
+            </div>
+
+            <!-- Market Name Input -->
+            <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#9e6b19] mb-1">Market Name (सबसे ऊपर दिखेगा)</label>
+                <input type="text" id="input-market" placeholder="उदा. MAIN BAZAR, MILAN DAY, KALYAN" class="w-full bg-white border border-[#dfd2be] focus:border-[#c59b27] rounded-xl px-3.5 py-2.5 text-sm font-extrabold uppercase outline-none">
             </div>
 
             <!-- Date & Time Mode -->
@@ -311,10 +337,11 @@
     </div>
 
     <script>
-        const STORAGE_KEY = "parishram_game_card_v2";
+        const STORAGE_KEY = "parishram_game_card_v3";
 
         // Default Data State
         const defaultCardData = {
+            market: "MAIN BAZAR",
             otc: "3 - 8 - 5 - 0",
             jodi: "38, 83, 50, 05",
             panel: "148, 350, 238, 456",
@@ -349,6 +376,9 @@
 
         // Render Digits & Status on UI
         function renderCard() {
+            // 0. Market Name
+            document.getElementById("display-market").textContent = cardData.market || "MAIN BAZAR";
+
             // 1. OTC
             document.getElementById("display-otc").textContent = cardData.otc || "---";
 
@@ -362,7 +392,6 @@
             } else if (jodiList.length === 1) {
                 jodiContainer.innerHTML = `<span class="text-4xl sm:text-5xl tracking-[0.15em]">${jodiList[0]}</span>`;
             } else {
-                // Dynamic sizing for multiple Jodis
                 let sizeClass = "text-2xl sm:text-3xl";
                 if (jodiList.length > 4 && jodiList.length <= 8) {
                     sizeClass = "text-lg sm:text-xl";
@@ -440,6 +469,7 @@
 
         // Modal Controls
         function openAdminModal() {
+            document.getElementById("input-market").value = cardData.market;
             document.getElementById("input-otc").value = cardData.otc;
             document.getElementById("input-jodi").value = cardData.jodi;
             document.getElementById("input-panel").value = cardData.panel;
@@ -479,6 +509,7 @@
         }
 
         function saveAdminSettings() {
+            cardData.market = document.getElementById("input-market").value.trim().toUpperCase() || "MAIN BAZAR";
             cardData.otc = document.getElementById("input-otc").value.trim();
             cardData.jodi = document.getElementById("input-jodi").value.trim();
             cardData.panel = document.getElementById("input-panel").value.trim();
