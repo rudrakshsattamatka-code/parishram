@@ -10,19 +10,22 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --cream-bg: #f6f0e4;
-            --cream-surface: #fdfaf3;
             --terracotta: #d96b27;
             --forest: #1e6b4b;
-            --ink-dark: #1f2924;
-            --ink-muted: #5f6c65;
+            --gold: #c59b27;
+            --ink-dark: #16211c;
+            --ink-muted: #5a6962;
         }
 
         body {
-            background:
-                radial-gradient(circle at 15% 15%, rgba(217, 107, 39, 0.14), transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(30, 107, 75, 0.14), transparent 45%),
-                linear-gradient(145deg, #f7f1e5 0%, #efe6d5 100%);
+            background-color: #ebe3d5;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(217, 107, 39, 0.16) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(30, 107, 75, 0.16) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(197, 155, 39, 0.14) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(30, 107, 75, 0.12) 0px, transparent 50%),
+                radial-gradient(#cfc3b0 0.75px, transparent 0.75px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 20px 20px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -38,26 +41,40 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Square Game Card Styling */
+        /* Professional Square Game Card */
         .game-square-card {
             width: 100%;
-            max-width: 390px;
-            aspect-ratio: 1 / 1;
-            background: linear-gradient(165deg, #ffffff 0%, #fdf9f1 100%);
+            max-width: 400px;
+            min-height: 400px;
+            background: linear-gradient(155deg, #ffffff 0%, #fcf8f0 55%, #f6efe2 100%);
             border-radius: 32px;
-            border: 2px solid rgba(217, 107, 39, 0.25);
+            border: 2px solid rgba(197, 155, 39, 0.45);
             box-shadow:
-                0 25px 50px -12px rgba(45, 38, 28, 0.18),
-                0 0 0 6px rgba(255, 255, 255, 0.6);
+                0 28px 60px -15px rgba(28, 35, 31, 0.25),
+                0 10px 24px -8px rgba(217, 107, 39, 0.15),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+                0 0 0 6px rgba(255, 255, 255, 0.55);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 22px;
+            gap: 12px;
+            padding: 20px;
             position: relative;
             overflow: hidden;
         }
 
-        /* Subtle Top Decorative Bar */
+        /* Subtle Decorative Geometric Pattern inside Card */
+        .game-square-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(30, 107, 75, 0.06) 1px, transparent 1px);
+            background-size: 16px 16px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Top Royal Gradient Accent */
         .game-square-card::before {
             content: "";
             position: absolute;
@@ -65,49 +82,81 @@
             left: 0;
             right: 0;
             height: 6px;
-            background: linear-gradient(90deg, #d96b27, #1e6b4b);
+            background: linear-gradient(90deg, #d96b27 0%, #c59b27 50%, #1e6b4b 100%);
+            z-index: 2;
+        }
+
+        .card-layer {
+            position: relative;
+            z-index: 1;
         }
 
         /* Live Pulse Dot */
         @keyframes pulse-dot {
             0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.4); opacity: 0.5; }
+            50% { transform: scale(1.45); opacity: 0.45; }
         }
         .live-dot {
             animation: pulse-dot 1.8s infinite ease-in-out;
         }
 
-        /* Digit Boxes */
+        /* Stat Boxes */
         .stat-box {
-            background: #faf5eb;
-            border: 1px solid #eadcc6;
-            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(6px);
+            border: 1px solid #e6d7c1;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px -4px rgba(31, 41, 36, 0.06);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .stat-box:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px -6px rgba(217, 107, 39, 0.15);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px -6px rgba(217, 107, 39, 0.14);
         }
 
+        /* Highlighted Center Jodi Box */
         .jodi-highlight {
-            background: linear-gradient(135deg, rgba(217, 107, 39, 0.08) 0%, rgba(30, 107, 75, 0.08) 100%);
-            border: 1.5px solid rgba(30, 107, 75, 0.28);
-            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(217, 107, 39, 0.09) 0%, rgba(255, 255, 255, 0.92) 50%, rgba(30, 107, 75, 0.10) 100%);
+            border: 1.5px solid rgba(30, 107, 75, 0.35);
+            border-radius: 22px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 8px 20px -8px rgba(30, 107, 75, 0.18);
+        }
+
+        /* Digit Chip Pill Styling for Multiple Numbers */
+        .digit-chip-jodi {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border: 1px solid rgba(30, 107, 75, 0.25);
+            border-radius: 12px;
+            padding: 2px 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .digit-chip-panel {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #faf5eb;
+            border: 1px solid #e4d4bc;
+            border-radius: 10px;
+            padding: 2px 9px;
         }
     </style>
 </head>
 <body>
 
-    <div class="w-full max-w-[400px] flex flex-col items-center">
+    <div class="w-full max-w-[410px] flex flex-col items-center">
         
         <!-- Brand Header -->
-        <div class="flex items-center gap-2.5 mb-4">
+        <div class="flex items-center gap-3 mb-4 bg-white/75 backdrop-blur-md px-4 py-1.5 rounded-full border border-[#dfd1bc] shadow-sm">
             <img 
                 src="https://firebasestorage.googleapis.com/v0/b/rudraksh-d74c3.firebasestorage.app/o/WhatsApp%20Image%202026-12-14%20at%2011.54.22%20AM.jpeg?alt=media&token=b83f2cc5-db94-4744-86a0-1f38d97f30f1" 
                 alt="PARISHRAM" 
                 class="w-9 h-9 rounded-full border-2 border-[#d96b27] object-cover shadow-sm"
             >
-            <span class="text-xl font-extrabold tracking-[0.22em] bg-gradient-to-r from-[#c85a17] to-[#1e6b4b] bg-clip-text text-transparent uppercase">
+            <span class="text-lg sm:text-xl font-extrabold tracking-[0.24em] bg-gradient-to-r from-[#c85a17] via-[#9e6b19] to-[#1e6b4b] bg-clip-text text-transparent uppercase">
                 PARISHRAM
             </span>
         </div>
@@ -116,66 +165,84 @@
         <main class="game-square-card">
             
             <!-- 1. TOP: LIVE DATE & TIME -->
-            <div class="flex items-center justify-between bg-[#f4ece0] border border-[#e4d5be] rounded-full px-3.5 py-1.5">
+            <div class="card-layer flex items-center justify-between bg-[#f4ece0]/90 border border-[#e2d2ba] rounded-full px-3.5 py-1.5 shadow-inner">
                 <div class="flex items-center gap-1.5">
                     <span id="status-dot" class="w-2 h-2 rounded-full bg-[#1e6b4b] live-dot"></span>
                     <span id="status-label" class="text-[10px] font-extrabold uppercase tracking-widest text-[#1e6b4b]">LIVE</span>
                 </div>
-                <div id="display-datetime" class="font-digits text-[11px] sm:text-xs font-bold text-[#1f2924] tracking-tight">
+                <div id="display-datetime" class="font-digits text-[11px] font-bold text-[#1f2924] tracking-tight">
                     Loading...
                 </div>
             </div>
 
             <!-- 2. HEADLINE 1: OPEN TO CLOSE -->
-            <div class="stat-box py-2.5 px-4 text-center">
-                <p class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#5f6c65] mb-0.5">
+            <div class="card-layer stat-box py-2.5 px-4 text-center">
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-[#5a6962] mb-1">
                     OPEN TO CLOSE
                 </p>
-                <div id="display-otc" class="font-digits text-2xl sm:text-3xl font-extrabold text-[#d96b27] tracking-widest">
+                <div id="display-otc" class="font-digits text-2xl sm:text-[28px] font-extrabold text-[#d96b27] tracking-widest break-words leading-tight">
                     3 - 8 - 5 - 0
                 </div>
             </div>
 
-            <!-- 3. HEADLINE 2 (CENTER): JODI -->
-            <div class="jodi-highlight py-3 px-4 text-center relative">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1e6b4b] text-white text-[9px] font-extrabold uppercase tracking-[0.25em] mb-1">
+            <!-- 3. HEADLINE 2 (CENTER): JODI (Supports Unlimited Jodis) -->
+            <div class="card-layer jodi-highlight py-3 px-3.5 text-center">
+                <span class="inline-block px-3 py-0.5 rounded-full bg-gradient-to-r from-[#1e6b4b] to-[#155239] text-white text-[9px] font-extrabold uppercase tracking-[0.26em] mb-2 shadow-sm">
                     JODI
                 </span>
-                <div id="display-jodi" class="font-digits text-4xl sm:text-5xl font-extrabold text-[#1f2924] tracking-[0.15em]">
-                    38
+                <div id="display-jodi" class="font-digits font-extrabold text-[#16211c] flex flex-wrap items-center justify-center gap-2">
+                    <!-- Rendered dynamically via JS -->
                 </div>
             </div>
 
-            <!-- 4. HEADLINE 3 (BOTTOM): PANEL -->
-            <div class="stat-box py-2.5 px-4 text-center">
-                <p class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#5f6c65] mb-0.5">
+            <!-- 4. HEADLINE 3 (BOTTOM): PANEL (Supports Unlimited Panels) -->
+            <div class="card-layer stat-box py-2.5 px-3.5 text-center">
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-[#5a6962] mb-1.5">
                     PANEL
                 </p>
-                <div id="display-panel" class="font-digits text-xl sm:text-2xl font-extrabold text-[#1e6b4b] tracking-wider">
-                    148 - 350
+                <div id="display-panel" class="font-digits font-extrabold text-[#1e6b4b] flex flex-wrap items-center justify-center gap-1.5">
+                    <!-- Rendered dynamically via JS -->
                 </div>
+            </div>
+
+            <!-- Card Inner Bottom Watermark -->
+            <div class="card-layer text-center pt-0.5">
+                <span class="text-[9px] font-bold uppercase tracking-[0.25em] text-[#8b948e]">
+                    ★ OFFICIAL RESULT BOARD ★
+                </span>
             </div>
 
         </main>
 
-        <!-- HIDDEN ADMIN TRIGGER FOOTER (Tap 5 times on copyright text) -->
-        <footer class="mt-5 text-center">
-            <p id="secret-admin-trigger" class="text-[10px] text-[#7a827c] font-semibold tracking-widest uppercase cursor-default">
+        <!-- EDIT BUTTON & FOOTER -->
+        <div class="mt-5 flex flex-col items-center gap-2.5 w-full">
+            <button 
+                onclick="openAdminModal()" 
+                class="flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#1f2924] to-[#2f3e36] hover:from-[#d96b27] hover:to-[#1e6b4b] text-white text-xs font-extrabold uppercase tracking-widest shadow-lg hover:shadow-xl active:scale-95 transition-all duration-200 cursor-pointer"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+                <span>Edit Card</span>
+            </button>
+
+            <p class="text-[10px] text-[#7a827c] font-semibold tracking-widest uppercase">
                 © PARISHRAM • OFFICIAL BOARD
             </p>
-        </footer>
+        </div>
     </div>
 
-    <!-- HIDDEN ADMIN CONTROL MODAL -->
+    <!-- EDIT MODAL -->
     <div id="admin-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-[#fdfaf3] border-2 border-[#d96b27]/30 rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-4">
+        <div class="bg-[#fdfaf3] border-2 border-[#d96b27]/30 rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
             
             <div class="flex items-center justify-between border-b border-[#e6d9c6] pb-3">
                 <div>
-                    <h2 class="text-base font-extrabold text-[#1f2924] uppercase tracking-wider">Admin Control</h2>
-                    <p class="text-[11px] text-[#5f6c65]">Update Card Digits & Date/Time</p>
+                    <h2 class="text-base font-extrabold text-[#1f2924] uppercase tracking-wider">Edit Game Card</h2>
+                    <p class="text-[11px] text-[#5f6c65]">कितने भी जोड़ी और पैनल डालें — ऑटो सेव होगा</p>
                 </div>
-                <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-[#f2e8d9] text-[#1f2924] font-bold hover:bg-[#d96b27] hover:text-white transition">
+                <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-[#f2e8d9] text-[#1f2924] font-bold hover:bg-[#d96b27] hover:text-white transition cursor-pointer">
                     ✕
                 </button>
             </div>
@@ -197,7 +264,7 @@
                     </div>
                     <div>
                         <span class="block text-[10px] font-bold text-[#5f6c65] mb-1">Custom Time</span>
-                        <input type="text" id="input-custom-time" placeholder="10:45:00 AM" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl px-2.5 py-2 text-xs font-bold outline-none focus:border-[#d96b27]">
+                        <input type="text" id="input-custom-time" placeholder="10:45 AM" class="w-full bg-[#faf6ee] border border-[#dfd2be] rounded-xl px-2.5 py-2 text-xs font-bold outline-none focus:border-[#d96b27]">
                     </div>
                 </div>
             </div>
@@ -206,58 +273,135 @@
             <div class="space-y-3">
                 <div>
                     <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5f6c65] mb-1">1. Open To Close Digits</label>
-                    <input type="text" id="input-otc" placeholder="e.g. 3 - 8 - 5 - 0" class="w-full font-digits bg-white border border-[#dfd2be] focus:border-[#d96b27] rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none">
+                    <input type="text" id="input-otc" placeholder="उदा. 3 - 8 - 5 - 0" class="w-full font-digits bg-white border border-[#dfd2be] focus:border-[#d96b27] rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5f6c65] mb-1">2. Jodi Digits (Center)</label>
-                    <input type="text" id="input-jodi" placeholder="e.g. 38" class="w-full font-digits bg-white border border-[#dfd2be] focus:border-[#1e6b4b] rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5f6c65]">2. Jodi Digits (कितनी भी जोड़ी डालें)</label>
+                    </div>
+                    <textarea id="input-jodi" rows="2" placeholder="उदा. 38, 83, 50, 05, 35, 80" class="w-full font-digits bg-white border border-[#dfd2be] focus:border-[#1e6b4b] rounded-xl px-3.5 py-2 text-sm font-bold outline-none resize-none"></textarea>
+                    <p class="text-[10px] text-[#7a827c] mt-0.5">कॉमा (,) या स्पेस लगाकर जितनी चाहें जोड़ी लिखें</p>
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5f6c65] mb-1">3. Panel Digits (Bottom)</label>
-                    <input type="text" id="input-panel" placeholder="e.g. 148 - 350" class="w-full font-digits bg-white border border-[#dfd2be] focus:border-[#1e6b4b] rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5f6c65]">3. Panel Digits (कितने भी पैनल डालें)</label>
+                    </div>
+                    <textarea id="input-panel" rows="2" placeholder="उदा. 148, 350, 238, 567, 890" class="w-full font-digits bg-white border border-[#dfd2be] focus:border-[#1e6b4b] rounded-xl px-3.5 py-2 text-sm font-bold outline-none resize-none"></textarea>
+                    <p class="text-[10px] text-[#7a827c] mt-0.5">कॉमा (,) या स्पेस लगाकर जितने चाहें पैनल लिखें</p>
                 </div>
             </div>
 
-            <!-- Save Button -->
-            <button onclick="saveAdminSettings()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#d96b27] to-[#1e6b4b] text-white font-extrabold text-xs uppercase tracking-widest shadow-md active:scale-[0.98] transition">
-                Save & Update Card
-            </button>
+            <!-- Action Buttons -->
+            <div class="flex gap-2 pt-1">
+                <button onclick="resetToDefault()" class="px-3.5 py-3 rounded-2xl bg-[#efe6d6] hover:bg-[#e5d8c2] text-[#5f6c65] font-extrabold text-[11px] uppercase tracking-wider transition cursor-pointer">
+                    Reset
+                </button>
+                <button onclick="saveAdminSettings()" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-[#d96b27] to-[#1e6b4b] text-white font-extrabold text-xs uppercase tracking-widest shadow-md active:scale-[0.98] transition cursor-pointer">
+                    Save & Update Card
+                </button>
+            </div>
         </div>
     </div>
 
+    <!-- Saved Toast Notification -->
+    <div id="save-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#1e6b4b] text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        ✓ डेटा सुरक्षित रूप से सेव हो गया!
+    </div>
+
     <script>
-        // Admin PIN (आप यहाँ अपना पासवर्ड बदल सकते हैं)
-        const ADMIN_PIN = "1234";
+        const STORAGE_KEY = "parishram_game_card_v2";
 
         // Default Data State
-        let cardData = {
+        const defaultCardData = {
             otc: "3 - 8 - 5 - 0",
-            jodi: "38",
-            panel: "148 - 350",
-            timeMode: "live", // 'live' or 'custom'
+            jodi: "38, 83, 50, 05",
+            panel: "148, 350, 238, 456",
+            timeMode: "live",
             customDate: "16 Dec 2026",
             customTime: "10:45 AM"
         };
 
+        let cardData = { ...defaultCardData };
+
         // Load Saved Data from LocalStorage
         function loadCardData() {
-            const saved = localStorage.getItem("parishram_game_card");
+            const saved = localStorage.getItem(STORAGE_KEY);
             if (saved) {
                 try {
-                    cardData = { ...cardData, ...JSON.parse(saved) };
-                } catch (e) {}
+                    cardData = { ...defaultCardData, ...JSON.parse(saved) };
+                } catch (e) {
+                    console.error("Failed to parse saved data", e);
+                }
             }
             renderCard();
         }
 
+        // Helper to split string by comma, dash, or space cleanly
+        function parseItems(rawText) {
+            if (!rawText) return [];
+            return rawText
+                .split(/[\s,\-|/]+/)
+                .map(item => item.trim())
+                .filter(item => item.length > 0);
+        }
+
         // Render Digits & Status on UI
         function renderCard() {
+            // 1. OTC
             document.getElementById("display-otc").textContent = cardData.otc || "---";
-            document.getElementById("display-jodi").textContent = cardData.jodi || "--";
-            document.getElementById("display-panel").textContent = cardData.panel || "--- - ---";
 
+            // 2. JODI (Auto-adjusts size based on count)
+            const jodiContainer = document.getElementById("display-jodi");
+            const jodiList = parseItems(cardData.jodi);
+            jodiContainer.innerHTML = "";
+
+            if (jodiList.length === 0) {
+                jodiContainer.innerHTML = `<span class="text-3xl text-[#16211c]">--</span>`;
+            } else if (jodiList.length === 1) {
+                jodiContainer.innerHTML = `<span class="text-4xl sm:text-5xl tracking-[0.15em]">${jodiList[0]}</span>`;
+            } else {
+                // Dynamic sizing for multiple Jodis
+                let sizeClass = "text-2xl sm:text-3xl";
+                if (jodiList.length > 4 && jodiList.length <= 8) {
+                    sizeClass = "text-lg sm:text-xl";
+                } else if (jodiList.length > 8) {
+                    sizeClass = "text-base sm:text-lg";
+                }
+
+                jodiList.forEach(num => {
+                    const span = document.createElement("span");
+                    span.className = `digit-chip-jodi ${sizeClass} tracking-wider`;
+                    span.textContent = num;
+                    jodiContainer.appendChild(span);
+                });
+            }
+
+            // 3. PANEL (Auto-adjusts size based on count)
+            const panelContainer = document.getElementById("display-panel");
+            const panelList = parseItems(cardData.panel);
+            panelContainer.innerHTML = "";
+
+            if (panelList.length === 0) {
+                panelContainer.innerHTML = `<span class="text-xl">---</span>`;
+            } else {
+                let pSizeClass = "text-lg sm:text-xl";
+                if (panelList.length > 3 && panelList.length <= 6) {
+                    pSizeClass = "text-sm sm:text-base";
+                } else if (panelList.length > 6) {
+                    pSizeClass = "text-xs sm:text-sm";
+                }
+
+                panelList.forEach(pan => {
+                    const span = document.createElement("span");
+                    span.className = `digit-chip-panel ${pSizeClass} tracking-wide`;
+                    span.textContent = pan;
+                    panelContainer.appendChild(span);
+                });
+            }
+
+            // 4. Date & Time Status
             const statusDot = document.getElementById("status-dot");
             const statusLabel = document.getElementById("status-label");
 
@@ -294,26 +438,7 @@
 
         setInterval(updateLiveClock, 1000);
 
-        // Secret 5-Tap Trigger on Footer
-        let tapCount = 0;
-        let tapTimer = null;
-        document.getElementById("secret-admin-trigger").addEventListener("click", () => {
-            tapCount++;
-            clearTimeout(tapTimer);
-            tapTimer = setTimeout(() => { tapCount = 0; }, 1500);
-
-            if (tapCount >= 5) {
-                tapCount = 0;
-                const enteredPin = prompt("Enter Admin PIN:");
-                if (enteredPin === ADMIN_PIN) {
-                    openAdminModal();
-                } else if (enteredPin !== null) {
-                    alert("Incorrect PIN!");
-                }
-            }
-        });
-
-        // Admin Modal Controls
+        // Modal Controls
         function openAdminModal() {
             document.getElementById("input-otc").value = cardData.otc;
             document.getElementById("input-jodi").value = cardData.jodi;
@@ -344,6 +469,15 @@
             }
         }
 
+        function showToast(msg) {
+            const toast = document.getElementById("save-toast");
+            toast.textContent = msg;
+            toast.classList.remove("opacity-0");
+            setTimeout(() => {
+                toast.classList.add("opacity-0");
+            }, 2200);
+        }
+
         function saveAdminSettings() {
             cardData.otc = document.getElementById("input-otc").value.trim();
             cardData.jodi = document.getElementById("input-jodi").value.trim();
@@ -352,12 +486,21 @@
             cardData.customDate = document.getElementById("input-custom-date").value.trim() || "16 Dec 2026";
             cardData.customTime = document.getElementById("input-custom-time").value.trim() || "10:45 AM";
 
-            localStorage.setItem("parishram_game_card", JSON.stringify(cardData));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cardData));
             renderCard();
             closeAdminModal();
+            showToast("✓ कार्ड सेव और अपडेट हो गया!");
         }
 
-        // Initialize
+        function resetToDefault() {
+            cardData = { ...defaultCardData };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cardData));
+            openAdminModal();
+            renderCard();
+            showToast("↺ डिफ़ॉल्ट सेटिंग्स वापस आ गईं");
+        }
+
+        // Initialize on Load
         window.addEventListener("DOMContentLoaded", loadCardData);
     </script>
 </body>
